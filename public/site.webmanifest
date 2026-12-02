@@ -1,0 +1,17 @@
+{
+  "name": "Simple Language Centre",
+  "short_name": "SLC",
+  "description": "Learn Spanish with Simple Language Centre through engaging courses, CXC exam preparation, and free practice resources.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16703d",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

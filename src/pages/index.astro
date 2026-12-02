@@ -1,17 +1,92 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Services from "../components/INDEX/Services.astro";
 import Courses from "../../src/components/INDEX/Courses.astro";
 import Hero from "../../src/components/INDEX/Hero.astro";
+
+const siteUrl = "https://simplelanguagecentre.com";
+
+const indexSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Simple Language Centre - Learn Spanish with Confidence",
+  "description": "Build your Spanish skills with Simple Language Centre. Explore guided courses, CXC preparation, and free learning resources for every level.",
+  "url": siteUrl,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+    "description": "Learn Spanish with Simple Language Centre through engaging courses, CXC exam preparation, and free practice resources.",
+    "logo": `${siteUrl}/logo.svg`,
+    "sameAs": [
+      "https://facebook.com/simplelanguagecentre",
+      "https://twitter.com/simplelangcentre",
+      "https://instagram.com/simplelanguagecentre",
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-555-000-0000",
+      "contactType": "customer service",
+      "availableLanguage": ["English", "Spanish"],
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Spanish Language Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Course",
+            "name": "General Spanish Courses",
+            "description": "Courses for all ages and all levels.",
+            "provider": { "@type": "Organization", "name": "Simple Language Centre", "url": siteUrl },
+          },
+          "url": "https://tally.so/r/lbQyjV",
+          "availability": "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Course",
+            "name": "CXC Spanish Exam Preparation",
+            "description": "Focused lessons for students at high school level. Exam preparation for CXC.",
+            "provider": { "@type": "Organization", "name": "Simple Language Centre", "url": siteUrl },
+          },
+          "url": "https://tally.so/r/J9PgNz",
+          "availability": "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "LearningResource",
+            "name": "Free Spanish Resources",
+            "description": "Free Spanish lessons and practice activities including alphabet, verb conjugation, and comics.",
+            "url": `${siteUrl}/resources`,
+          },
+          "url": `${siteUrl}/resources`,
+          "availability": "https://schema.org/InStock",
+          "price": "0",
+          "priceCurrency": "USD",
+        },
+      ],
+    },
+  },
+};
 ---
 
 <Layout
   title="Simple Language Centre | Spanish Courses and Learning Resources"
   description="Build your Spanish skills with Simple Language Centre. Explore guided courses, CXC preparation, and free learning resources for every level."
+  canonical="/"
+  ogType="website"
 >
-  <Nav />
+  <script type="application/ld+json" set:html={JSON.stringify(indexSchema, null, 2)} />
   <Hero />
   <Services/>
   <Courses />

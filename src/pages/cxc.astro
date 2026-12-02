@@ -4,15 +4,48 @@ import Signup from "../components/CXC/Signup.astro";
 import WhySLC from "../components/CXC/whySLC.astro";
 import Footer from "../components/Footer.astro";
 import CourseBenefits from "../components/CXC/CourseBenefits.astro";
-import LandingNav from "../components/CXC/LandingNav.astro";
 import Video from "../components/CXC/VideoComp.astro";
+
+const siteUrl = "https://simplelanguagecentre.com";
+
+const cxcCourseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "CXC Spanish Exam Preparation",
+  "description": "Prepare for CXC Spanish with focused lessons, practical support, and exam preparation from Simple Language Centre.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "educationalLevel": "Secondary",
+  "teaches": [
+    "Spanish language proficiency",
+    "CXC exam format and strategies",
+    "Reading comprehension in Spanish",
+    "Writing skills for Spanish exams",
+    "Listening comprehension",
+    "Speaking and oral exam preparation",
+  ],
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://tally.so/r/J9PgNz",
+      "availability": "https://schema.org/InStock",
+    },
+  },
+};
 ---
 
 <Layout
   title="CXC Spanish Exam Preparation | Simple Language Centre"
   description="Prepare for CXC Spanish with focused lessons, practical support, and exam preparation from Simple Language Centre."
+  canonical="/cxc"
+  ogType="website"
 >
-  <LandingNav />
+  <script type="application/ld+json" set:html={JSON.stringify(cxcCourseSchema, null, 2)} />
   <Signup />
   <WhySLC />
   <CourseBenefits />

@@ -6,6 +6,8 @@ import { Image } from "astro:assets";
 import juliaAvatar from "./img/julia.png";
 import mariaAvatar from "./img/maria.png";
 
+const siteUrl = "https://simplelanguagecentre.com";
+
 const panels = [
   {
     number: 1,
@@ -43,12 +45,46 @@ const panels = [
     mariaAfter: " el domingo.",
   },
 ];
+
+const comicSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "¿Qué hiciste este fin de semana?",
+  "description": "Practise Spanish preterite verbs in a five-panel conversation about weekend activities.",
+  "url": `${siteUrl}/comics/preterite-weekend`,
+  "genre": "Educational",
+  "inLanguage": "es-ES",
+  "educationalLevel": "Intermediate",
+  "teaches": "Spanish preterite tense, weekend activities vocabulary, conversation practice",
+  "author": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Spanish Comics Collection",
+    "url": `${siteUrl}/comics`,
+  },
+};
 ---
 
 <Layout
   title="Preterite conversation | Simple Language Centre"
   description="Practise Spanish preterite verbs in a five-panel conversation about weekend activities."
+  canonical="/comics/preterite-weekend"
+  ogType="article"
+  articlePublishedTime="2024-01-20T00:00:00Z"
+  articleModifiedTime="2024-01-20T00:00:00Z"
+  articleSection="Spanish Comics"
+  articleTags={["Preterite", "Verbs", "Weekend", "Intermediate"]}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(comicSchema, null, 2)} />
 <div class="comic-page py-5 px-3">
 
   <!-- Header -->

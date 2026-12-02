@@ -1,7 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
+
+const siteUrl = "https://simplelanguagecentre.com";
 
 const comics = [
   {
@@ -19,14 +20,37 @@ const comics = [
     topic: "Pretérito",
   },
 ];
+
+const comicsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Spanish Comics Collection",
+  "description": "Read Spanish comics from Simple Language Centre and practise vocabulary and grammar in short conversations.",
+  "url": `${siteUrl}/comics`,
+  "itemListElement": comics.map((comic, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "CreativeWork",
+      "name": comic.title,
+      "description": comic.description,
+      "url": `${siteUrl}${comic.href}`,
+      "genre": "Educational",
+      "inLanguage": "es-ES",
+      "educationalLevel": "Beginner to Intermediate",
+      "teaches": "Spanish vocabulary, grammar, and reading comprehension",
+    },
+  })),
+};
 ---
 
 <Layout
   title="Spanish Comics | Simple Language Centre"
   description="Read Spanish comics from Simple Language Centre and practise vocabulary and grammar in short conversations."
+  canonical="/comics"
+  ogType="website"
 >
-  <Nav />
-
+  <script type="application/ld+json" set:html={JSON.stringify(comicsSchema, null, 2)} />
   <main class="container py-5">
     <header class="text-center mb-5">
       <p class="text-uppercase fw-bold text-secondary mb-2">Read and practise</p>

@@ -1,15 +1,72 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ResourceLibrary from "../components/RESOURCES/ResourceLibrary.astro";
+
+const siteUrl = "https://simplelanguagecentre.com";
+
+const resourcesSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Free Spanish Learning Resources",
+  "description": "Explore free Spanish lessons and practice activities, including grammar topics, alphabet sounds, and a verb conjugation game.",
+  "url": `${siteUrl}/resources`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "LearningResource",
+          "name": "Spanish Alphabet & Sounds",
+          "description": "Learn the Spanish alphabet and practice the sounds of each letter.",
+          "url": `${siteUrl}/alphabet`,
+          "educationalLevel": "Beginner",
+          "teaches": "Spanish alphabet pronunciation",
+        },
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "LearningResource",
+          "name": "Verb Conjugation Game",
+          "description": "Practice Spanish verb conjugations through interactive gameplay.",
+          "url": `${siteUrl}/verbgame`,
+          "educationalLevel": "Beginner to Intermediate",
+          "teaches": "Spanish verb conjugation",
+        },
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "LearningResource",
+          "name": "Spanish Comics",
+          "description": "Read Spanish comics and practice vocabulary and grammar in context.",
+          "url": `${siteUrl}/comics`,
+          "educationalLevel": "Beginner to Intermediate",
+          "teaches": "Spanish reading comprehension, vocabulary, grammar",
+        },
+      },
+    ],
+  },
+};
 ---
 
 <Layout
   title="Free Spanish Learning Resources | Simple Language Centre"
   description="Explore free Spanish lessons and practice activities, including grammar topics, alphabet sounds, and a verb conjugation game."
+  canonical="/resources"
+  ogType="website"
 >
-  <Nav />
+  <script type="application/ld+json" set:html={JSON.stringify(resourcesSchema, null, 2)} />
   <ResourceLibrary />
   <Footer />
 </Layout>

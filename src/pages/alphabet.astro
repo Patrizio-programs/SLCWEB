@@ -1,21 +1,41 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Alphabet from "../components/RESOURCES/Alphabet.astro"
----
 
+const siteUrl = "https://simplelanguagecentre.com";
+
+const alphabetSchema = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Spanish Alphabet and Letter Sounds",
+  "description": "Learn the Spanish alphabet and practise the sounds of each letter with this beginner-friendly lesson.",
+  "url": `${siteUrl}/alphabet`,
+  "educationalLevel": "Beginner",
+  "teaches": "Spanish alphabet pronunciation and letter sounds",
+  "inLanguage": "es-ES",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "accessMode": ["visual", "auditory"],
+  "accessibilityFeature": ["audioDescription", "transcript"],
+};
+---
 
 <Layout
   title="Spanish Alphabet and Letter Sounds | Simple Language Centre"
   description="Learn the Spanish alphabet and practise the sounds of each letter with this beginner-friendly lesson."
+  canonical="/alphabet"
+  ogType="website"
 >
-<Nav></Nav>
-<Alphabet>
-    
-</Alphabet>
+  <script type="application/ld+json" set:html={JSON.stringify(alphabetSchema, null, 2)} />
+  <Alphabet>
 
-<Footer></Footer>
+  </Alphabet>
+
+  <Footer></Footer>
 
 
 

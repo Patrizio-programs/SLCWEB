@@ -6,6 +6,8 @@ import { Image } from "astro:assets";
 import juliaAvatar from "./img/julia.png";
 import mariaAvatar from "./img/maria.png";
 
+const siteUrl = "https://simplelanguagecentre.com";
+
 const panels = [
   { number: 1, julia: "Hola.", maria: "¡Hola, buenos días!" },
   {
@@ -16,12 +18,46 @@ const panels = [
   { number: 3, julia: "¿De dónde eres?", maria: "Soy de México. ¿Y tú?" },
   { number: 4, julia: "Soy de Colombia.", maria: "¡Genial!" },
 ];
+
+const comicSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Saludos y presentaciones",
+  "description": "Practica saludos y presentaciones en español con Julia y María.",
+  "url": `${siteUrl}/comics/greetings-introductions`,
+  "genre": "Educational",
+  "inLanguage": "es-ES",
+  "educationalLevel": "Beginner",
+  "teaches": "Spanish greetings, introductions, asking where someone is from",
+  "author": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Spanish Comics Collection",
+    "url": `${siteUrl}/comics`,
+  },
+};
 ---
 
 <Layout
   title="Saludos y presentaciones | Simple Language Centre"
   description="Practica saludos y presentaciones en español con Julia y María."
+  canonical="/comics/greetings-introductions"
+  ogType="article"
+  articlePublishedTime="2024-01-15T00:00:00Z"
+  articleModifiedTime="2024-01-15T00:00:00Z"
+  articleSection="Spanish Comics"
+  articleTags={["Greetings", "Introductions", "Beginner"]}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(comicSchema, null, 2)} />
   <main class="comic-page py-5 px-3">
     <header class="container comic-container text-center mb-5">
       <div class="comic-title d-inline-block mb-3">

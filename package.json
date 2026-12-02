@@ -17,6 +17,7 @@
     "@astrojs/node": "^11.1.4",
     "@astrojs/partytown": "^2.1.7",
     "@astrojs/react": "^6.0.4",
+    "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^11.0.9",
     "@netlify/dev": "^5.0.2",
     "@netlify/edge-functions-dev": "^2.0.1",

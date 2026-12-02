@@ -1,15 +1,53 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Footer from "../components/Footer.astro";
-import LandingNav from "../components/CXC/LandingNav.astro";
+
+const siteUrl = "https://simplelanguagecentre.com";
+
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Spanish Courses",
+  "description": "Choose a Spanish course for your level, from general language lessons to focused high school and CXC exam preparation.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Simple Language Centre",
+    "url": siteUrl,
+  },
+  "hasCourseInstance": [
+    {
+      "@type": "CourseInstance",
+      "courseMode": "online",
+      "name": "General Spanish Courses",
+      "description": "Courses for all ages and all levels.",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://tally.so/r/lbQyjV",
+        "availability": "https://schema.org/InStock",
+      },
+    },
+    {
+      "@type": "CourseInstance",
+      "courseMode": "online",
+      "name": "Student Courses (CXC Exam Preparation)",
+      "description": "Focused lessons for students at high school level. Exam preparation for CXC.",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://tally.so/r/J9PgNz",
+        "availability": "https://schema.org/InStock",
+      },
+    },
+  ],
+};
 ---
 
 <Layout
   title="Spanish Courses | Simple Language Centre"
   description="Choose a Spanish course for your level, from general language lessons to focused high school and CXC exam preparation."
+  canonical="/courses"
+  ogType="website"
 >
-  <LandingNav />
-
+  <script type="application/ld+json" set:html={JSON.stringify(courseSchema, null, 2)} />
   <section class="container my-5">
   <div class="row justify-content-center">
     <!-- General Courses Card -->
